@@ -1,6 +1,6 @@
 # Spanish Electricity Load and Price Forecasting
 
-Load and price forecasting with CatBoost and LightGBM, using historical load profiles, calendar features and residual learning. The November 2026 research extension benchmarks the models against published methods on the same Spanish dataset and aligned evaluation protocols.
+Load and price forecasting with CatBoost and LightGBM, using historical load profiles, calendar features and residual learning. This project benchmarks the models against published methods on the same Spanish dataset and aligned evaluation protocols.
 
 ## Results
 
@@ -49,12 +49,6 @@ Outputs and caches default to `artifacts/`. Set `FORECAST_WORKDIR` to use anothe
 
 The 2018 period was previously explored during development; these are repeated research evaluations under author-aligned protocols. They establish these specific comparisons, not a universal forecasting leaderboard. Full protocols, selection records, exact metrics and confidence intervals are in [results](results/).
 
-## Earlier coursework
-
-`main.py`, `predicted_day.csv`, `data_cleaned.csv` and `question3/` preserve the earlier Gradient Boosting and experimental LSTM coursework. The root `main.py` remains the historical rolling one-hour pipeline; the new research entry points are in `research/`. The older persistence-baseline figures are a separate task and are not the baseline for the results above.
-
-Original coursework: May–June 2025. Research extension and benchmark development: November 2026.
-
 ## Structure
 
 ```text
@@ -62,8 +56,6 @@ research/     Portable training, source-asset download and result verification
 results/      Protocols, selection records, metrics and per-sample predictions
 docs/         Approved project description
 artifacts/    Local downloads, trained models and caches (ignored)
-main.py       Earlier rolling one-hour Gradient Boosting implementation
-question3/    Earlier experimental LSTM
 ```
 
 Third-party author code and pretrained weights are downloaded from their source rather than republished here. Source attribution and applicable upstream terms remain with the original authors.
