@@ -1,0 +1,26 @@
+{
+  "selected": "cat_week_residual_d8",
+  "checkpoint": {
+    "mae_normalized": 0.045773657222684415,
+    "mae_MW": 1877.4065509884012,
+    "rmse_normalized": 0.06535770794127106,
+    "rmse_MW": 2680.6463912112326,
+    "mape_pct": 6.3574116164241135
+  },
+  "ours": {
+    "mae_normalized": 0.03683743817902326,
+    "mae_MW": 1510.887526912639,
+    "rmse_normalized": 0.052908760357446946,
+    "rmse_MW": 2170.0528060606866,
+    "mape_pct": 5.201399617039568
+  },
+  "mae_gain_MW_95CI": [
+    213.52818738008207,
+    511.23385157830006
+  ],
+  "mae_gain_pct": 19.522624115847485,
+  "test_days": 365,
+  "same_inputs": true,
+  "no_extra_history": true,
+  "no_validation_refit": true
+}

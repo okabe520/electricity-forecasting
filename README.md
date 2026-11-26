@@ -1,76 +1,69 @@
 # Spanish Electricity Load and Price Forecasting
 
-A Python project for hourly electricity-load and electricity-price forecasting using a public Spanish energy and weather dataset covering 2015–2018. The validated path is a Gradient Boosting model for rolling one-hour-ahead forecasts; the repository also includes a separate experimental LSTM implementation.
+Load and price forecasting with CatBoost and LightGBM, using historical load profiles, calendar features and residual learning. The November 2026 research extension benchmarks the models against published methods on the same Spanish dataset and aligned evaluation protocols.
 
-## Validated Gradient Boosting Forecast
+## Results
 
-`main.py` forecasts load and actual electricity price at time `t` using only information available by the forecast origin:
+| Task | Published-method implementation | Proposed model | Baseline MAE | Proposed MAE | Reduction |
+|---|---|---|---:|---:|---:|
+| Load, 24-hour output | Native clustered LSTM retrained from author constructors | Weekly-profile residual CatBoost | 1,801.38 MW | 1,510.89 MW | **16.1%** |
+| Price, rolling one-hour ahead | Reconstructed CatBoost level model | Relative-change CatBoost | 1.4693 EUR/MWh | 1.2413 EUR/MWh | **15.5%** |
 
-- calendar features: hour, day of week, month, and weekend indicator;
-- the preceding 24 hours of observed load; and
-- the preceding 24 hours of observed actual price.
+The two rows use separate task-specific protocols and baselines. All figures can be recomputed from the [saved predictions](results/) with `python research/verify_results.py`.
 
-The feature set intentionally excludes contemporaneous generation, observed weather, and other target-time system variables. The task is **rolling one-hour-ahead forecasting**, not fixed-origin day-ahead forecasting.
+## What changed
 
-## Held-out Evaluation
+- **Load:** learn corrections to a historical weekly load profile instead of predicting each absolute load from scratch. CatBoost and LightGBM candidates use the same author-provided input arrays; validation MAPE selects the final CatBoost model.
+- **Price:** predict the change from the latest observed price, expressing historical and published forecast values relative to known anchors. The level baseline and proposed model receive the same 27-input information set and tuning budget.
+- **Evaluation:** chronological train/validation/test partitions, checkpoint replay, published-method reconstruction, and paired seven-day block-bootstrap comparisons.
 
-Training uses observations before 2018-01-01; evaluation uses the chronological 2018 hold-out period. The scaler is fit on the training partition only.
-
-Gradient Boosting is evaluated against daily persistence, where `prediction(t) = actual(t - 24h)`, on the same **8,759** held-out timestamps.
-
-| Target | Persistence (t-24) MAE | Gradient Boosting MAE | Improvement |
-| --- | ---: | ---: | ---: |
-| Load | 2520.97 MW | 464.76 MW | 81.56% |
-| Price | 5.20 €/MWh | 1.73 €/MWh | 66.67% |
-
-`predicted_day.csv` contains the 24 rolling one-hour-ahead Gradient Boosting predictions for 2018-12-15. The MAE values above are calculated over the full held-out 2018 period.
-
-## Experimental LSTM
-
-`question3/main.py` contains a 24-hour-input, 24-hour multi-output forecasting experiment for load, price, and biomass generation. It is retained as an **experimental implementation**; it is not presented here as a validated held-out forecasting result.
-
-## Dataset
-
-The processed CSV files follow the schema of Kaggle's [Hourly energy demand generation and weather](https://www.kaggle.com/datasets/nicholasjhana/energy-consumption-generation-prices-and-weather) dataset for Spain. This repository uses a processed, merged public dataset and does not collect data directly from a REE API.
-
-According to the Kaggle data card, the merged dataset includes:
-
-- ENTSO-E load and generation data;
-- settlement-price data from Red Eléctrica de España (REE); and
-- OpenWeather API observations for five Spanish cities.
-
-Kaggle lists that dataset release as CC0: Public Domain.
-
-## Tech Stack
-
-- Python
-- pandas and NumPy
-- scikit-learn
-- TensorFlow/Keras
-- matplotlib and seaborn
-
-## Installation and Usage
+## Run
 
 ```bash
-pip install -r requirements.txt
-python main.py
+pip install -r requirements-research.txt
+python research/verify_results.py
 ```
 
-To run the experimental LSTM script:
+To retrain the load models:
 
 ```bash
-cd question3
-python main.py
+python research/download_author_assets.py
+python research/load_benchmark.py
+# Optional: retrain the authors' three clustered LSTMs (requires TensorFlow)
+python research/clustered_lstm.py
 ```
 
-## Repository Structure
+To retrain price models, obtain the original `energy_dataset.csv` from [Kaggle](https://www.kaggle.com/datasets/nicholasjhana/energy-consumption-generation-prices-and-weather), place it in `data/`, then run:
+
+```bash
+python research/price_benchmark.py
+```
+
+Outputs and caches default to `artifacts/`. Set `FORECAST_WORKDIR` to use another drive; `SPAIN_ENERGY_CSV` overrides the raw CSV location. Full training can take substantially longer than verifying saved predictions.
+
+## Benchmark protocols and references
+
+**Load:** [Short-term Load Forecasting With Clustered Hybrid Models Based On Hour Granularity, SETN 2022](https://doi.org/10.1145/3549737.3549783). Uses the [author assets](https://anonymous.4open.science/r/Short-term-Load-Forecasting-with-LSTM-7870/): 701 training days, 365 validation days, 365 test days, 24 outputs/day. The author inputs use a 48-hour calendar-day shift; the first forecast target is 25 hours after the latest observed load. The released global checkpoint reproduces its notebook MAPE of 6.35741%; the 16.1% comparison instead uses the locally retrained clustered implementation, with MAE 1,801.38 MW. The paper's reported clustered MAPE 5.88% is distinct from this reconstruction's 6.0964%.
+
+**Price:** [Benchmark-aware short-term electricity price forecasting and estimation in Spain, 2026](https://doi.org/10.1515/ijeeps-2026-0275), strict ex-ante Experiment C: 23,664 training / 4,176 validation / 6,960 test samples. The published MAE is 1.461 EUR/MWh; the uniformly tuned local level reconstruction obtains 1.4693. The improvement compares local predictions under the same explicit search budget. Published forecast-field availability follows the paper; the raw dataset has no archival issue timestamps.
+
+The 2018 period was previously explored during development; these are repeated research evaluations under author-aligned protocols. They establish these specific comparisons, not a universal forecasting leaderboard. Full protocols, selection records, exact metrics and confidence intervals are in [results](results/).
+
+## Earlier coursework
+
+`main.py`, `predicted_day.csv`, `data_cleaned.csv` and `question3/` preserve the earlier Gradient Boosting and experimental LSTM coursework. The root `main.py` remains the historical rolling one-hour pipeline; the new research entry points are in `research/`. The older persistence-baseline figures are a separate task and are not the baseline for the results above.
+
+Original coursework: May–June 2025. Research extension and benchmark development: November 2026.
+
+## Structure
 
 ```text
-├── main.py               # Validated Gradient Boosting forecasting pipeline
-├── requirements.txt       # Python dependencies
-├── data_cleaned.csv       # Processed hourly Spanish energy and weather data
-├── predicted_day.csv      # Gradient Boosting predictions for 2018-12-15
-├── question3/
-│   └── main.py            # Experimental LSTM forecasting implementation
-└── README.md
+research/     Portable training, source-asset download and result verification
+results/      Protocols, selection records, metrics and per-sample predictions
+docs/         Approved project description
+artifacts/    Local downloads, trained models and caches (ignored)
+main.py       Earlier rolling one-hour Gradient Boosting implementation
+question3/    Earlier experimental LSTM
 ```
+
+Third-party author code and pretrained weights are downloaded from their source rather than republished here. Source attribution and applicable upstream terms remain with the original authors.

@@ -1,0 +1,12 @@
+{
+  "metrics": {
+    "mae_normalized": 0.045773657222684415,
+    "mae_MW": 1877.4065509884012,
+    "rmse_normalized": 0.06535770794127106,
+    "rmse_MW": 2680.6463912112326,
+    "mape_pct": 6.3574116164241135
+  },
+  "published_notebook_mape_pct": 6.35741,
+  "match_tolerance_percentage_points": 0.001,
+  "matched": true
+}

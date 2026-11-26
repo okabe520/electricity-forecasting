@@ -1,0 +1,32 @@
+{
+  "author_reconstruction": {
+    "mae": 1.4692728796608485,
+    "rmse": 1.9776038116353365,
+    "mape_pct": 2.469005143110055,
+    "r2": 0.9703101038093558
+  },
+  "proposed": {
+    "mae": 1.2412709047869104,
+    "rmse": 1.733264309510733,
+    "mape_pct": 2.096009341716579,
+    "r2": 0.977193445098064
+  },
+  "mae_improvement_pct": 15.51801425250343,
+  "paired_7day_block_MAE_gain_95CI": [
+    0.18471122033272638,
+    0.2685198348263591
+  ],
+  "alignment": {
+    "n_total": 34800,
+    "train": 23664,
+    "validation": 4176,
+    "test": 6960,
+    "test_start": "2018-03-16 17:00:00+00:00",
+    "test_end": "2018-12-31 22:00:00+00:00",
+    "reference_mae": 8.604380747126438,
+    "reference_rmse": 11.49775136873973,
+    "reference_r2": -0.0035890735267163354
+  },
+  "same27input_information": true,
+  "uniform_tuning_budget": true
+}

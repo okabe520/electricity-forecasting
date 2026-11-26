@@ -1,0 +1,101 @@
+{
+  "load": {
+    "selected": "cat_week_residual_d8",
+    "checkpoint": {
+      "mae_normalized": 0.045773657222684415,
+      "mae_MW": 1877.4065509884012,
+      "rmse_normalized": 0.06535770794127106,
+      "rmse_MW": 2680.6463912112326,
+      "mape_pct": 6.3574116164241135
+    },
+    "ours": {
+      "mae_normalized": 0.03683743817902326,
+      "mae_MW": 1510.887526912639,
+      "rmse_normalized": 0.052908760357446946,
+      "rmse_MW": 2170.0528060606866,
+      "mape_pct": 5.201399617039568
+    },
+    "mae_gain_MW_95CI": [
+      213.52818738008207,
+      511.23385157830006
+    ],
+    "mae_gain_pct": 19.522624115847485,
+    "test_days": 365,
+    "same_inputs": true,
+    "no_extra_history": true,
+    "no_validation_refit": true
+  },
+  "load_native_cluster": {
+    "model": "native_author_residual_cluster_LSTM",
+    "test": {
+      "mae_normalized": 0.04392014816403389,
+      "mae_MW": 1801.38487694785,
+      "rmse_normalized": 0.060560617595911026,
+      "rmse_MW": 2483.8937306962907,
+      "mape_pct": 6.096424907445908
+    },
+    "validation": {
+      "mae_normalized": 0.04493289068341255,
+      "mae_MW": 1842.9225113801658,
+      "rmse_normalized": 0.06115031614899635,
+      "rmse_MW": 2508.0802168510854,
+      "mape_pct": 6.337350606918335
+    },
+    "train_days": 701,
+    "test_days": 365,
+    "native_source_constructors": true,
+    "same_full_author_arrays": true,
+    "test_used_for_selection": false
+  },
+  "load_paired": {
+    "native_cluster_vs_proposed_mae_gain_MW": 290.4973674238967,
+    "native_cluster_vs_proposed_mae_gain_pct": 16.126334452602432,
+    "native_cluster_vs_proposed_mape_gain_pct": 14.681150083767857,
+    "paired7day_MAE_gain_95CI": [
+      148.19333832375915,
+      418.114033143039
+    ]
+  },
+  "price": {
+    "author_reconstruction": {
+      "mae": 1.4692728796608485,
+      "rmse": 1.9776038116353365,
+      "mape_pct": 2.469005143110055,
+      "r2": 0.9703101038093558
+    },
+    "proposed": {
+      "mae": 1.2412709047869104,
+      "rmse": 1.733264309510733,
+      "mape_pct": 2.096009341716579,
+      "r2": 0.977193445098064
+    },
+    "mae_improvement_pct": 15.51801425250343,
+    "paired_7day_block_MAE_gain_95CI": [
+      0.18471122033272638,
+      0.2685198348263591
+    ],
+    "alignment": {
+      "n_total": 34800,
+      "train": 23664,
+      "validation": 4176,
+      "test": 6960,
+      "test_start": "2018-03-16 17:00:00+00:00",
+      "test_end": "2018-12-31 22:00:00+00:00",
+      "reference_mae": 8.604380747126438,
+      "reference_rmse": 11.49775136873973,
+      "reference_r2": -0.0035890735267163354
+    },
+    "same27input_information": true,
+    "uniform_tuning_budget": true
+  },
+  "load_target_alignment": {
+    "author_test_n": 8760,
+    "raw_offset": 26304,
+    "test_start": "2017-12-31 23:00:00+00:00",
+    "test_end": "2018-12-31 22:00:00+00:00",
+    "raw_observed_targets": 8758,
+    "max_difference_observed_MW": 1.4551915228366852e-11,
+    "history48h_shift_max_difference_observed_MW": 1.4551915228366852e-11
+  },
+  "scope": "Published same-dataset strong-method comparison under author-aligned protocols; no claim of exhaustive world leaderboard."
+}

@@ -1,0 +1,12 @@
+numpy==1.26.4
+pandas==2.2.2
+scipy
+scikit-learn==1.6.1
+catboost==1.2.10
+lightgbm==4.6.0
+h5py
+joblib
+threadpoolctl
+requests
+# Optional, only for clustered LSTM retraining:
+# tensorflow==2.19.0

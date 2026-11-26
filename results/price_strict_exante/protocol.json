@@ -1,0 +1,17 @@
+{
+  "paper": "10.1515/ijeeps-2026-0275; strict ex ante forecast-aware Experiment C,27 predictors",
+  "author_split": "23664train4176validation6960test;80%development split85/15 then20%test",
+  "recovered_mask": "Raw load lag1,24,168 and price rolling std168 shift1 yield34800 complete rows. Renewable share uses zero when total generation0, retaining missing-generation rows with zero aggregates.",
+  "validated_alignment": "Operator benchmark on recovered testset MAE8.604380747 RMSE11.497751369 matches paper8.604/11.498; exact start2018-03-16 17:00UTC, end2018-12-31 22:00UTC.",
+  "features": "9calendar+8price_memory+3load_lags+3renewable_share_lags+4publishedforecastfields=27; excludes same-hour realized system/weather values",
+  "availability": "Same published forecast-input assumption as author; raw dataset has no archival issue timestamps",
+  "two_model_families": "CatBoost level reconstruction of author strongest family vs CatBoost predicting change from latest observed price using algebraic relative features from exactly the same27inputs",
+  "uniform_budget": "Each arm depths6/8/10,max1500trees,learning_rate.05,RMSEloss; earlystop100 on validation. Choose by validationRMSE,then refit on27840development rows with chosen tree_count and evaluate6960test rows.",
+  "reported_author_strict_C": {
+    "mae": 1.461,
+    "rmse": 1.97
+  },
+  "reproduction_scope": "Author features, sample counts, temporal boundaries and reference metric alignment reconstructed. Original hyperparameter config/checkpoint not published in accessible source; baseline and proposed receive identical explicit budget.",
+  "seed": 42,
+  "locked_before_fits": true
+}

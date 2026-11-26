@@ -1,0 +1,6 @@
+﻿task,method,evidence,MAE,RMSE,MAPE_pct,unit,n_test
+"load, author full-day window",Published LSTM-HP checkpoint,original author weights replay,1877.4065509884012,2680.6463912112326,6.3574116164241135,MW,8760
+"load, author full-day window",Residual-cluster LSTM,native author constructors retrained on common split,1801.38487694785,2483.8937306962907,6.096424907445908,MW,8760
+"load, author full-day window",Proposed CatBoost profile residual,validation-selected same-input model,1510.887526912639,2170.0528060606866,5.201399617039568,MW,8760
+"price, author strict-exante C",CatBoost strict-exante C,"paper information-set and split reconstruction, matched tuning budget",1.4692728796608485,1.9776038116353365,2.469005143110055,EUR/MWh,6960
+"price, author strict-exante C",Proposed relative-change CatBoost,same27inputs and tuning budget,1.2412709047869104,1.733264309510733,2.096009341716579,EUR/MWh,6960

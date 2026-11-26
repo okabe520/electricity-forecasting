@@ -1,0 +1,3 @@
+Developed load and price forecasting models using CatBoost and LightGBM, incorporating historical load profiles, calendar features, and residual learning.
+
+Reduced load MAE by 16.1% versus a published clustered LSTM implementation and price MAE by 15.5% versus a published CatBoost implementation.

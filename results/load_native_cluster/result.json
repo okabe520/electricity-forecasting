@@ -1,0 +1,22 @@
+{
+  "model": "native_author_residual_cluster_LSTM",
+  "test": {
+    "mae_normalized": 0.04392014816403389,
+    "mae_MW": 1801.38487694785,
+    "rmse_normalized": 0.060560617595911026,
+    "rmse_MW": 2483.8937306962907,
+    "mape_pct": 6.096424907445908
+  },
+  "validation": {
+    "mae_normalized": 0.04493289068341255,
+    "mae_MW": 1842.9225113801658,
+    "rmse_normalized": 0.06115031614899635,
+    "rmse_MW": 2508.0802168510854,
+    "mape_pct": 6.337350606918335
+  },
+  "train_days": 701,
+  "test_days": 365,
+  "native_source_constructors": true,
+  "same_full_author_arrays": true,
+  "test_used_for_selection": false
+}

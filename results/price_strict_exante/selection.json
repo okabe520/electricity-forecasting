@@ -1,0 +1,24 @@
+{
+  "author_CatBoost_level": {
+    "arm": "author_CatBoost_level",
+    "depth": 6,
+    "trees": 1046,
+    "split": "author_validation",
+    "mae": 1.8600226266956132,
+    "rmse": 2.7131354938322527,
+    "mape_pct": 3.5116806819387696,
+    "r2": 0.9550583410494611,
+    "seconds": 6.013035535812378
+  },
+  "relative_change_CatBoost": {
+    "arm": "relative_change_CatBoost",
+    "depth": 6,
+    "trees": 1063,
+    "split": "author_validation",
+    "mae": 1.6096599475879827,
+    "rmse": 2.4384733117649184,
+    "mape_pct": 3.008465933580723,
+    "r2": 0.9636970307921047,
+    "seconds": 5.892236948013306
+  }
+}

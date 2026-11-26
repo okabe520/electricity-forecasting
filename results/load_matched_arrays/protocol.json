@@ -1,0 +1,13 @@
+{
+  "source": "Author anonymous repository linked in SETN2022 paper; actual downloaded X/Y npy and hyp_arch1.h5",
+  "identical_inputs": "Every fitted model receives only information derived from the same author X arrays16features24steps; no local raw targets,forecast references,additional weather or extra history.",
+  "split": "Author701train days,365validation days,365test days,24targets/day;2015-16/2017/2018 as author notebook.",
+  "training": "Train701 days only. Validation365days selects family/configuration and iteration count. No refit on validation; matches released global checkpoint training stage.",
+  "benchmark": "Released LSTM-HP checkpoint replayed exactly from weights with NumPy LSTM equations; expected author notebookMAPE6.35741%.",
+  "reference": "Paper CL-time-LSTM-R MAPE5.88% is a reported scalar, listed separately from paired checkpoint replay. Cluster model reconstruction recorded separately.",
+  "candidate_budget": "CatBoost depth6/8,level and week-profile residual; LightGBM leaves31;max1500iterations;2017earlystop100;Ridgealpha1.",
+  "selection_metric": "validation MAPE, matching paper model selection focus",
+  "scale": "Use author normalized Y directly; MWconversion41015 follows author evaluation notebook and is checked against raw targets.",
+  "seed": 42,
+  "locked_before_fit": true
+}
