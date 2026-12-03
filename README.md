@@ -11,6 +11,12 @@ Load and price forecasting with CatBoost and LightGBM, using historical load pro
 
 The two rows use separate task-specific protocols and baselines. All figures can be recomputed from the [saved predictions](results/) with `python research/verify_results.py`.
 
+### Load forecasts around the test-set peak
+
+![Observed load and both forecasts across the three test days around the maximum observed load](docs/load-test-peak.svg)
+
+The window shows the day with the maximum observed load and one day on either side. At the 40.69 GW observed peak, the clustered LSTM forecast was 33.33 GW and the residual CatBoost forecast was 34.47 GW. Both underestimated the peak. The table above reports MAE across the full test period.
+
 ## What changed
 
 - **Load:** learn corrections to a historical weekly load profile instead of predicting each absolute load from scratch. CatBoost and LightGBM candidates use the same author-provided input arrays; validation MAPE selects the final CatBoost model.
