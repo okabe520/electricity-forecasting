@@ -1,10 +1,10 @@
 # Spanish Electricity Load and Price Forecasting
 
-Load and price forecasting with CatBoost and LightGBM, using historical load profiles, calendar features and residual learning. This project benchmarks the models against published methods on the same Spanish dataset and aligned evaluation protocols.
+Load and price forecasting with CatBoost and LightGBM, using historical load profiles, calendar features and residual learning. This project benchmarks the models against a retrained published load method and a price baseline reconstructed from a published protocol on the same Spanish dataset.
 
 ## Results
 
-| Task | Published-method implementation | Proposed model | Baseline MAE | Proposed MAE | Reduction |
+| Task | Benchmark baseline | Proposed model | Baseline MAE | Proposed MAE | Reduction |
 |---|---|---|---:|---:|---:|
 | Load, 24-hour output | Native clustered LSTM retrained from author constructors | Weekly-profile residual CatBoost | 1,801.38 MW | 1,510.89 MW | **16.1%** |
 | Price, rolling one-hour ahead | Reconstructed CatBoost level model | Relative-change CatBoost | 1.4693 EUR/MWh | 1.2413 EUR/MWh | **15.5%** |
